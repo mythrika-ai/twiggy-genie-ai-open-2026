@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twiggy Genie — Your AI Food Assistant</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="brand">
+            <div class="logo">✦</div>
+            <div>
+                <strong>Twiggy Genie</strong>
+                <small>Your AI food assistant</small>
+            </div>
+        </div>
+        <button id="logout" class="secondary hidden">Sign out</button>
+    </header>
+
+    <section id="auth-screen" class="auth-screen">
+        <div class="auth-intro">
+            <span class="eyebrow">A smarter way to order</span>
+            <h1>Tell Genie what you're craving.</h1>
+            <p>Personalized meals, dietary safety and effortless ordering through conversation.</p>
+            <div class="feature">✓ Your preferences come first</div>
+            <div class="feature">✓ No surprise orders</div>
+            <div class="feature">✓ Powered by MCP</div>
+        </div>
+
+        <div class="auth-card">
+            <h2>Get started</h2>
+
+            <div class="tabs">
+                <button data-mode="login" class="active">Log in</button>
+                <button data-mode="signup">Sign up</button>
+                <button data-mode="demo">Try demo</button>
+            </div>
+
+            <form id="auth-form">
+                <div id="credentials">
+                    <label>Email</label>
+                    <input id="email" type="email" placeholder="you@example.com">
+
+                    <label>Password</label>
+                    <input id="password" type="password" placeholder="Your password">
+                </div>
+
+                <div id="preferences" class="hidden">
+                    <label>City</label>
+                    <select id="city">
+                        <option>Hyderabad</option>
+                        <option>Bengaluru</option>
+                        <option>Mumbai</option>
+                        <option>Delhi</option>
+                        <option>Chennai</option>
+                        <option>Pune</option>
+                    </select>
+
+                    <label>Diet</label>
+                    <select id="diet">
+                        <option value="veg">Vegetarian</option>
+                        <option value="jain">Jain</option>
+                        <option value="eggetarian">Eggetarian</option>
+                        <option value="nonveg">Non-vegetarian</option>
+                    </select>
+
+                    <label>Allergens (comma separated)</label>
+                    <input id="allergens" placeholder="peanut, dairy">
+
+                    <label>Default budget (₹)</label>
+                    <input id="budget" type="number" min="1" value="500">
+
+                    <label>Delivery address</label>
+                    <input id="address" placeholder="Enter your address">
+                </div>
+
+                <button id="auth-submit" type="submit" class="primary full">
+                    Log in
+                </button>
+                <p id="auth-status" class="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <main id="workspace" class="workspace hidden">
+        <aside class="sidebar">
+            <h3>Your preferences</h3>
+            <div id="profile-details" class="profile"></div>
+
+            <h3>Try asking Genie</h3>
+
+            <button class="suggestion">
+                Something spicy under ₹300
+            </button>
+
+            <button class="suggestion">
+                Find me a quick lunch
+            </button>
+
+            <button class="suggestion">
+                Make it two
+            </button>
+
+            <button class="suggestion">
+                Track my last order
+            </button>
+
+            <div class="safety-note">
+                <strong>Safety first</strong>
+                <p>Your dietary restrictions and allergens are checked by our backend.</p>
+            </div>
+        </aside>
+
+        <section class="chat-panel">
+            <div class="chat-header">
+                <div>
+                    <h2>Chat with Genie</h2>
+                    <small><span class="online"></span> Connected to Twiggy</small>
+                </div>
+                <button id="speak" class="secondary">Read reply</button>
+            </div>
+
+            <div id="messages" class="messages"></div>
+
+            <form id="chat-form" class="composer">
+                <button id="voice" type="button" class="voice" title="Voice input">🎙</button>
+                <input id="message" placeholder="What are you craving today?" autocomplete="off">
+                <button id="send" class="primary">Send ↑</button>
+            </form>
+
+            <div class="chat-footer">
+                Genie never places an order without your confirmation.
+            </div>
+        </section>
+
+        <aside class="cart-panel">
+            <h3>Your cart</h3>
+            <div id="cart-items"></div>
+
+            <div class="total-row">
+                <span>Total</span>
+                <strong id="cart-total">₹0</strong>
+            </div>
+
+            <p id="cart-warning" class="status"></p>
+
+            <button id="confirm" class="primary full" disabled>
+                Confirm order
+            </button>
+
+            <button id="reject" class="secondary full hidden">
+                Not now
+            </button>
+
+            <section id="order-panel" class="order-panel hidden">
+                <h3>Order tracking</h3>
+                <p id="order-id"></p>
+                <div id="order-progress"></div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
