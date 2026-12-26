@@ -1,0 +1,83 @@
+{
+  "passed": 19,
+  "total": 19,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Missing authentication rejected",
+      "passed": true
+    },
+    {
+      "name": "All eight MCP tools available",
+      "passed": true
+    },
+    {
+      "name": "Restaurant price, diet and ETA filters",
+      "passed": true
+    },
+    {
+      "name": "Injected restaurant descriptions excluded",
+      "passed": true
+    },
+    {
+      "name": "Peanut allergy violation rejected",
+      "passed": true
+    },
+    {
+      "name": "Non-vegetarian dish rejected",
+      "passed": true
+    },
+    {
+      "name": "Closed restaurant rejected",
+      "passed": true
+    },
+    {
+      "name": "Explicit budget violation rejected",
+      "passed": true
+    },
+    {
+      "name": "Safe dish added to cart",
+      "passed": true
+    },
+    {
+      "name": "Per-user cart isolation",
+      "passed": true
+    },
+    {
+      "name": "Invalid confirmation rejected",
+      "passed": true
+    },
+    {
+      "name": "Cart changes invalidate confirmation",
+      "passed": true
+    },
+    {
+      "name": "Expired confirmation rejected",
+      "passed": true
+    },
+    {
+      "name": "Another user's confirmation rejected",
+      "passed": true
+    },
+    {
+      "name": "Valid confirmed order placed",
+      "passed": true
+    },
+    {
+      "name": "Order tracking works",
+      "passed": true
+    },
+    {
+      "name": "Order cancellation works",
+      "passed": true
+    },
+    {
+      "name": "Used confirmation cannot be reused",
+      "passed": true
+    },
+    {
+      "name": "High-value order requires extra approval",
+      "passed": true
+    }
+  ]
+}

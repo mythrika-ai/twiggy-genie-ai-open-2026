@@ -6,3 +6,5 @@ node_modules/
 dist/
 data/
 backend/public-backup
+
+backend/public-backup

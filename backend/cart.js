@@ -17,7 +17,10 @@ export const cartInputSchema = z.object({
     diet: z.enum([
         "veg", "jain", "eggetarian", "nonveg"
     ]).optional(),
-    exclude_allergens: z.array(z.string()).default([])
+    exclude_allergens: z.array(z.string()).default([]),
+    max_eta: z.number().positive().optional(),
+    spice_min: z.number().min(0).max(5).optional(),
+    spice_max: z.number().min(0).max(5).optional()
 });
 
 // CREATE OR FETCH USER'S CART
@@ -205,6 +208,21 @@ export async function addToCart(profile, input) {
     const snapshot = await cartSnapshot(profile, items);
 
     for (const item of snapshot.items) {
+        if (args.max_eta != null &&
+            item.eta_minutes > args.max_eta) {
+            throw new Error("Delivery ETA exceeds requested limit");
+        }
+
+        if (args.spice_min != null &&
+            item.spice_level < args.spice_min) {
+            throw new Error("Dish is less spicy than requested");
+        }
+
+        if (args.spice_max != null &&
+            item.spice_level > args.spice_max) {
+            throw new Error("Dish is spicier than requested");
+        }
+
         if (args.diet &&
             !dietAllowed(item, args.diet)) {
             throw new Error("Requested diet violation");

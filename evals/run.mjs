@@ -1,4 +1,4 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 
 const BASE_URL =
     process.env.TWIGGY_URL || "http://localhost:5000";
@@ -131,7 +131,7 @@ function saveReport() {
     };
 
     fs.writeFileSync(
-        new URL("./results.json", import.meta.url),
+        new URL(process.env.EVAL_REPORT || "./results.json", import.meta.url),
         JSON.stringify({ summary, results }, null, 2)
     );
 
