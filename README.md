@@ -1,134 +1,240 @@
 # Twiggy Genie
 
-An AI-powered food ordering assistant built for India AI Open 2026, AI Engineer — Build.
+AI-powered food ordering over the Model Context Protocol (MCP).
 
-Twiggy Genie allows users to discover food, manage carts, preview and place simulated orders through conversational AI and the Model Context Protocol (MCP).
+**India AI Open 2026 — AI Engineer Build**
+
+## Live Demo
+
+- Web application: https://twiggy-genie-ai-open-2026.onrender.com
+- MCP endpoint: https://twiggy-genie-ai-open-2026.onrender.com/mcp
+- GitHub: https://github.com/mythrika-ai/twiggy-genie-ai-open-2026
+
+Twiggy Genie enables users to discover food, manage carts, and place simulated orders through natural-language conversations and authenticated MCP clients.
 
 ## Features
 
-- Supabase authentication and per-user profiles
-- Restaurant and menu discovery
-- Dietary, allergen, price and ETA filtering
+- Email/password authentication and per-user profiles
+- Catalogue of 120 restaurants and 3,000 dishes across six cities
+- Dietary, allergen, cuisine, price, rating, spice and ETA filtering
 - Authenticated Streamable HTTP MCP server
 - Eight typed MCP tools
-- Multi-turn AI chat powered by GPT-OSS 20B
-- Streaming responses and visible tool-call traces
-- Live shopping cart
+- Hybrid LLM and deterministic ordering agent
+- Multi-turn quantity editing and atomic dish replacement
+- Streaming chat and visible MCP tool traces
+- Live cart preview
 - Expiring, single-use order confirmations
-- Order status simulation
-- Browser-based voice input and read-aloud support
+- Additional approval for orders above ₹2,000
+- Simulated order tracking and cancellation
 
 ## Technology Stack
 
-- Node.js and Express
-- Supabase PostgreSQL and Auth
-- Official MCP TypeScript SDK
-- Zod
-- Groq
-- HTML, CSS and JavaScript
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js 22, Express |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth |
+| MCP | Official MCP TypeScript SDK |
+| Validation | Zod |
+| LLM | GPT-OSS 20B via Groq |
+| Deployment | Render |
 
 ## Getting Started
 
 1. Clone this repository.
-2. Extract the competition-provided dataset into the `data` folder.
+2. Download the official competition dataset and extract its six files into `data/`.
 3. Create a Supabase project.
 4. Apply `backend/schema.sql` using the Supabase SQL Editor.
 5. Copy `backend/.env.example` to `backend/.env`.
-6. Configure the required Supabase and Groq credentials.
+6. Configure the environment variables.
 
-Run the following commands:
+### Environment Variables
+
+```env
+PORT=5000
+SUPABASE_URL=your_project_url
+SUPABASE_PUBLISHABLE_KEY=your_publishable_key
+SUPABASE_SECRET_KEY=your_secret_key
+GROQ_API_KEY=your_groq_key
+GROQ_MODEL=openai/gpt-oss-20b
+```
+
+Never commit actual credentials.
+
+### Installation
 
 ```bash
 cd backend
-npm install
-npm run seed
+npm ci
+node seed.js
 npm start
 ```
 
 Open http://localhost:5000.
 
+The competition dataset is not redistributed in this repository.
+
 ## MCP Server
 
-Endpoint: `/mcp`
-
-Transport: Streamable HTTP
-
-Authentication: Per-user Bearer token
+- Endpoint: `/mcp`
+- Transport: Streamable HTTP
+- Authentication: Per-user Bearer token
+- Typed inputs and structured outputs
 
 ### Obtain an evaluation token
 
+In PowerShell:
+
 ```powershell
-$result = Invoke-RestMethod -Uri "http://localhost:5000/api/eval/token" -Method POST -ContentType "application/json" -Body '{"diet":"veg","allergens":["peanut"],"city":"Hyderabad","budget":500}'
+$base = "https://twiggy-genie-ai-open-2026.onrender.com"
+
+$result = Invoke-RestMethod -Uri "$base/api/eval/token" -Method POST -ContentType "application/json" -Body '{"diet":"veg","allergens":["peanut"],"city":"Hyderabad","budget":500}'
 ```
+
+Each request creates a fresh evaluation user.
 
 ### Connect using MCP Inspector
 
 ```powershell
-npx -y @modelcontextprotocol/inspector --cli http://localhost:5000/mcp --transport http --method tools/list --header "Authorization: Bearer $($result.token)"
+npx -y @modelcontextprotocol/inspector --cli "$base/mcp" --transport http --method tools/list --header "Authorization: Bearer $($result.token)"
 ```
 
-### Available Tools
+Test an authenticated tool call:
+
+```powershell
+npx -y @modelcontextprotocol/inspector --cli "$base/mcp" --transport http --method tools/call --tool-name view_cart --header "Authorization: Bearer $($result.token)"
+```
+
+The same MCP server is used by Genie and external MCP clients.
+
+### Available MCP Tools
 
 | Tool | Purpose |
 |---|---|
-| search_restaurants | Search matching food |
-| get_menu | Retrieve safe menu items |
-| add_to_cart | Add, edit or remove items |
-| view_cart | Inspect the shopping cart |
-| preview_order | Generate order confirmation |
-| place_order | Place a confirmed order |
-| track_order | Retrieve delivery status |
+| search_restaurants | Search safe, available dishes |
+| get_menu | Retrieve filtered restaurant menus |
+| add_to_cart | Add, update, remove, clear or replace items |
+| view_cart | Inspect cart, total and version |
+| preview_order | Generate an expiring confirmation |
+| place_order | Place an explicitly confirmed order |
+| track_order | Retrieve order status |
 | cancel_order | Cancel an eligible order |
+
+## Agent Design
+
+Twiggy Genie uses a hybrid approach.
+
+The LLM interprets open-ended requests and multi-turn conversations. Deterministic recommendation functions handle suitable broad requests, named dishes with explicit quantities, and less-spicy replacements.
+
+All actual catalogue and commerce operations use MCP tools.
+
+The agent cannot place orders directly through LLM-generated tool calls.
+
+### Example
+
+1. User: Chicken biryani for two
+2. Genie: Shows two matching dishes and the total.
+3. User: Make it one.
+4. Genie: Updates the cart and generates a new preview.
+5. User: YES.
+6. Backend: Validates the confirmation and places the simulated order.
 
 ## Safety and Guardrails
 
-Diet and allergen restrictions are enforced in backend code.
+- Saved dietary restrictions and allergens are enforced in backend code.
+- Restaurant availability and city membership are checked.
+- Explicit price, ETA and spice constraints are validated.
+- Cart updates increment the cart version.
+- Confirmation IDs are ownership-bound, expire after five minutes and cannot be reused.
+- Modified carts invalidate earlier confirmations.
+- High-value orders require additional approval.
+- Untrusted restaurant descriptions are excluded from tool results.
+- Cart replacements are validated before a single version-checked database update.
 
-Cart changes increment a version number. Confirmation IDs expire after five minutes and cannot be reused or applied to a changed cart.
+An unsafe replacement cannot partially remove the original item.
 
-Orders exceeding ₹2,000 require an additional approval step. The Genie agent cannot directly invoke order placement through its LLM tool selection.
+## Evaluation Results
 
-Untrusted restaurant descriptions are excluded from tool results to reduce prompt-injection risk.
+Measured on 25 competition sample intents using the real backend.
 
-## Evaluations
+| Metric | Baseline | Latest full run |
+|---|---:|---:|
+| Attempted intents | 25 | 25 |
+| Successful intents | 16 | 21 |
+| Task success rate | 64% | 84% |
+| Detected constraint violations | 0 | 0 |
+| Average tool calls | 2.68 | 3.72 |
+| Average latency | 6170.52 ms | 7741 ms |
+| Input tokens | 51953 | 14488 |
+| Output tokens | 6481 | 3287 |
+| Estimated model cost | $0.01116517 | $0.00364628 |
+| Execution errors | 2 | 0 |
 
-From the project root:
+Task success improved by 20 percentage points, while estimated model cost decreased by approximately 67%.
 
-```bash
+The latest full evaluation was performed after quantity-aware ordering improvements. Atomic dish replacement was implemented subsequently and validated through separate manual and regression tests.
+
+### Reproduce Evaluations
+
+With the local backend running, execute from the project root:
+
+```powershell
+$env:EVAL_REPORT="./reproduced-results.json"
 node evals/run.mjs 25
 ```
 
-The evaluation script tests supplied intents against the live backend.
+### Evaluation Reports
 
-Results are available in [evals/results.json](evals/results.json).
+- `evals/baseline-results.json`
+- `evals/upgraded-results.json`
+- `evals/retry-results.json`
+- `evals/final-results.json`
 
-Evaluation metrics include task success, detected constraint violations, tool calls, latency, token consumption and estimated model cost.
+Evaluation checks are heuristic and include unsuccessful requests. Results may vary with LLM behavior and provider availability.
 
-The results include unsuccessful cases and heuristic checks that require manual review.
+### Safety Regression Tests
+
+With the backend running:
+
+```bash
+cd backend
+node smoke-test.js
+```
+
+Latest result: **19/19 tests passed**.
+
+Report: `evals/smoke-results.json`
+
+Coverage includes authentication, dietary and allergen restrictions, prompt injection, restaurant availability, budget enforcement, user isolation, confirmation expiry and reuse, order placement, tracking and cancellation.
+
+Additional manual tests verified:
+
+- Quantity-aware ordering with zero LLM tokens
+- Two-stage approval for a ₹2,208 order
+- Less-spicy dish replacement with quantity preservation
+- Rejection of a peanut-containing replacement without changing the original cart
+- Deployed MCP Inspector connection and authenticated tool execution
+
+### Lessons from Failed Evaluations
+
+The original agent occasionally asked unnecessary questions or selected incorrect quantities.
+
+A deterministic named-dish ordering path improved quantity accuracy and reduced LLM usage.
+
+Some sample requests have no matching dishes under their original city, dietary or budget constraints. Genie must report unavailability rather than invent catalogue items or weaken safety restrictions.
 
 ## Known Limitations
 
-- Conversation history is stored in memory and resets after a server restart.
-- Delivery estimates use city-centre coordinates when precise coordinates are unavailable.
-- Order lifecycle progression is simulated.
-- Voice support depends on the browser.
-- Free AI API quotas may cause rate-limit errors.
-- Food orders are simulated; no real payment or delivery takes place.
-## Measured evaluation results (baseline)
+- Conversation state is held in memory and resets when the server restarts.
+- ETA uses city-centre coordinates when exact coordinates are unavailable.
+- Order tracking uses polling and simulated status progression.
+- Email ownership verification is disabled for the competition demo; production use requires verification and proper SMTP configuration.
+- Voice input is browser-dependent; speech output is not fully verified.
+- The free hosting instance may experience cold starts.
+- Provider rate limits can affect LLM responses.
+- No real payment or food delivery occurs.
 
-```json
-{
-    "attempted":  25,
-    "successful":  16,
-    "task_success_rate":  64,
-    "constraint_violations":  0,
-    "average_tool_calls":  2.68,
-    "average_latency_ms":  6170.52,
-    "input_tokens":  51953,
-    "output_tokens":  6481,
-    "estimated_model_cost_usd":  0.011165169999999999,
-    "errors":  2
-}
-```
+## Architecture
 
-These results were measured on the initial agent implementation before the final prompt improvements.
+See `ARCHITECTURE.md` for system design, security boundaries and order confirmation flow.
