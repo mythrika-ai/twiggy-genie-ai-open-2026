@@ -238,3 +238,19 @@ Some sample requests have no matching dishes under their original city, dietary 
 ## Architecture
 
 See `ARCHITECTURE.md` for system design, security boundaries and order confirmation flow.
+
+## Test Access
+
+Click Try demo to create an isolated test profile.
+Testers can also register their own account.
+
+## AI Usage Log
+
+ChatGPT assisted with architecture, implementation,
+debugging, testing and documentation.
+
+Claude was used to explore an alternative implementation
+that was not adopted.
+
+I configured, implemented, tested and deployed the project
+with AI assistance.
