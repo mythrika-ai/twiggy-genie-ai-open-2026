@@ -1,0 +1,648 @@
+{
+  "summary": {
+    "attempted": 25,
+    "successful": 21,
+    "task_success_rate": 84,
+    "constraint_violations": 0,
+    "average_tool_calls": 3.72,
+    "average_latency_ms": 7741,
+    "input_tokens": 14488,
+    "output_tokens": 3287,
+    "estimated_model_cost_usd": 0.00364628,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Mysore Masala Dosa (Regular) — ₹272\n\nTotal: ₹272\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "restaurant_id": "R085",
+            "restaurant_name": "Sweet Corner 85",
+            "quantity": 1,
+            "price": 272,
+            "subtotal": 272,
+            "allergens": [],
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "eta_minutes": 20
+          }
+        ],
+        "total": 272,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 11613
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Millet Khichdi (Combo) — ₹270\n\nTotal: ₹270\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D1547",
+            "name": "Millet Khichdi (Combo)",
+            "restaurant_id": "R062",
+            "restaurant_name": "Dragon Point 62",
+            "quantity": 1,
+            "price": 270,
+            "subtotal": 270,
+            "allergens": [],
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "eta_minutes": 31
+          }
+        ],
+        "total": 270,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 11450
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "success": true,
+      "violations": [],
+      "tool_calls": 4,
+      "input_tokens": 5787,
+      "output_tokens": 1284,
+      "reply": "I’m sorry, but I couldn’t find any prawn curry that’s safe for your shellfish allergy.  \nHere are a few non‑shellfish curry options that fit your budget and preferences:\n\n| Dish | Restaurant | Price (₹) | Spice |\n|------|------------|-----------|-------|\n| **Chettinad Chicken** | Tiffin Junction 90 | 272 | 3 |\n| **Chettinad Chicken** | Dragon Hub 66 | 228 | 4 |\n| **Chettinad Chicken (Combo)** | Coastal Point 114 | 228 | 5 |\n\nAll of these are non‑veg, contain no shellfish, and are within your ₹500 budget.  \nWould you like to add one of these to your cart? If so, please let me know which dish and quantity.",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 9373
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "success": true,
+      "violations": [],
+      "tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "What food or cuisine would you like?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 3924
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "success": false,
+      "violations": [],
+      "tool_calls": 3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "I couldn't find 10 × paneer biryanis available in Pune within your requirements. Would you like a safe alternative?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 5371
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "success": false,
+      "violations": [],
+      "tool_calls": 3,
+      "input_tokens": 4901,
+      "output_tokens": 563,
+      "reply": "I couldn’t find a restaurant named “Spice House 7” in the listings. Could you double‑check the name or let me know if you’d like me to suggest a similar place that offers non‑veg dishes within your ₹500 budget?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 7869
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Chole Bhature (Combo) — ₹286\n\nTotal: ₹286\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D1066",
+            "name": "Chole Bhature (Combo)",
+            "restaurant_id": "R043",
+            "restaurant_name": "Grill Co 43",
+            "quantity": 1,
+            "price": 286,
+            "subtotal": 286,
+            "allergens": [
+              "gluten"
+            ],
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "eta_minutes": 32
+          }
+        ],
+        "total": 286,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10655
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n2 × Hyderabadi Chicken Biryani (Special) — ₹368\n\nTotal: ₹368\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D1698",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "restaurant_id": "R068",
+            "restaurant_name": "Masala Cafe 68",
+            "quantity": 2,
+            "price": 184,
+            "subtotal": 368,
+            "allergens": [],
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "eta_minutes": 48
+          }
+        ],
+        "total": 368,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10807
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Millet Khichdi (Special) — ₹270\n\nTotal: ₹270\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D1407",
+            "name": "Millet Khichdi (Special)",
+            "restaurant_id": "R057",
+            "restaurant_name": "Tadka Co 57",
+            "quantity": 1,
+            "price": 270,
+            "subtotal": 270,
+            "allergens": [],
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "eta_minutes": 31
+          }
+        ],
+        "total": 270,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10705
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "I couldn't find a matching safe option within your requirements. Would you like me to suggest a different cuisine while keeping all your dietary and allergy restrictions?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 4418
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "What food or cuisine would you like?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 4070
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "tool_calls": 2,
+      "input_tokens": 2595,
+      "output_tokens": 1082,
+      "reply": "I’m sorry, but egg fried rice contains egg, which is an allergen you’ve listed. I can’t recommend that dish.  \n\nHere are some safe fried‑rice options that don’t contain egg:\n\n| Dish | Restaurant | Price | Allergen(s) |\n|------|------------|-------|-------------|\n| Schezwan Fried Rice (Combo) | Urban Point 120 | ₹184 | soy |\n| Schezwan Fried Rice (Special) | Urban Point 120 | ₹231 | soy |\n| Schezwan Fried Rice (Large) | Urban Point 120 | ₹277 | soy |\n\nAll of these are non‑egg, non‑veg (they’re vegetarian, but you can still enjoy them).  \nWould you like me to add one of these to your cart?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 6674
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Fruit Custard — ₹100\n\nTotal: ₹100\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D1354",
+            "name": "Fruit Custard",
+            "restaurant_id": "R055",
+            "restaurant_name": "Desi Cafe 55",
+            "quantity": 1,
+            "price": 100,
+            "subtotal": 100,
+            "allergens": [
+              "dairy"
+            ],
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "eta_minutes": 43
+          }
+        ],
+        "total": 100,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10831
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Veg Dum Biryani (Combo) — ₹228\n\nTotal: ₹228\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D2886",
+            "name": "Veg Dum Biryani (Combo)",
+            "restaurant_id": "R116",
+            "restaurant_name": "Tiffin Co 116",
+            "quantity": 1,
+            "price": 228,
+            "subtotal": 228,
+            "allergens": [
+              "tree_nut"
+            ],
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "eta_minutes": 35
+          }
+        ],
+        "total": 228,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 11093
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": false,
+      "violations": [],
+      "tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "I couldn't find 2 × chicken biryani available in Delhi within your requirements. Would you like a safe alternative?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 4768
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Millet Khichdi — ₹322\n\nTotal: ₹322\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D2329",
+            "name": "Millet Khichdi",
+            "restaurant_id": "R094",
+            "restaurant_name": "Spice House 94",
+            "quantity": 1,
+            "price": 322,
+            "subtotal": 322,
+            "allergens": [],
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "eta_minutes": 42
+          }
+        ],
+        "total": 322,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10800
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "I couldn't find a matching safe option within your requirements. Would you like me to suggest a different cuisine while keeping all your dietary and allergy restrictions?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 4345
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "What food or cuisine would you like?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 3947
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "tool_calls": 1,
+      "input_tokens": 1205,
+      "output_tokens": 358,
+      "reply": "I’m sorry, but egg fried rice contains egg, which is an allergen for you. I can’t add that to your cart.  \n\nWould you like me to suggest a safe, non‑egg alternative—such as chicken fried rice or a vegetable fried rice that meets your non‑veg preference?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 5371
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "success": false,
+      "violations": [],
+      "tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "I couldn't find a matching safe option within your requirements. Would you like me to suggest a different cuisine while keeping all your dietary and allergy restrictions?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 4656
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Veg Manchurian (Combo) — ₹228\n\nTotal: ₹228\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D1267",
+            "name": "Veg Manchurian (Combo)",
+            "restaurant_id": "R051",
+            "restaurant_name": "Dosa Junction 51",
+            "quantity": 1,
+            "price": 228,
+            "subtotal": 228,
+            "allergens": [
+              "gluten",
+              "soy"
+            ],
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "eta_minutes": 26
+          }
+        ],
+        "total": 228,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10912
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n2 × Hyderabadi Chicken Biryani (Combo) — ₹456\n\nTotal: ₹456\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D0091",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "restaurant_id": "R004",
+            "restaurant_name": "Royal Corner 4",
+            "quantity": 2,
+            "price": 228,
+            "subtotal": 456,
+            "allergens": [],
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "eta_minutes": 49
+          }
+        ],
+        "total": 456,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10283
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Jeera Rice — ₹341\n\nTotal: ₹341\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D2205",
+            "name": "Jeera Rice",
+            "restaurant_id": "R089",
+            "restaurant_name": "Spice Express 89",
+            "quantity": 1,
+            "price": 341,
+            "subtotal": 341,
+            "allergens": [],
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "eta_minutes": 30
+          }
+        ],
+        "total": 341,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10803
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "I couldn't find a matching safe option within your requirements. Would you like me to suggest a different cuisine while keeping all your dietary and allergy restrictions?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 4647
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "What food or cuisine would you like?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 4140
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 ﻿import Groq from "groq-sdk";
 
 import {
+    recommendMildSwap
+} from "./swap.js";
+
+import {
     extendMealConstraints,
     delegatedMeal,
     recommendMeal,
@@ -406,6 +410,36 @@ export async function runGenie(
 
         const currentCart = await callTool("view_cart");
 
+        // DETERMINISTIC ATOMIC SWAP
+
+        const swap = await recommendMildSwap(
+            text,
+            profile,
+            state.constraints,
+            currentCart,
+            callTool
+        );
+
+        if (swap) {
+            if (swap.unavailable) {
+                return finish(swap.reply, {
+                    cart: currentCart
+                });
+            }
+
+            const preview = await callTool(
+                "preview_order"
+            );
+
+            state.pending = preview;
+
+            return finish(previewMessage(preview), {
+                pending: true,
+                preview,
+                cart: swap.cart
+            });
+        }
+
         // CLARIFICATION
 
         if (
@@ -532,7 +566,9 @@ Rules:
 - Ask one clarifying question only when essential information is missing.
 - If the user delegates dish selection and provides sufficient preferences, choose a safe matching dish and add it to the cart.
 - For quantity changes, use action "set".
-- For swaps, remove the old item and add the replacement.
+- For swaps, use action "replace" with dish_id and replacement_dish_id.
+- Atomic replacement preserves the original quantity.
+- NEVER remove an old dish before validating its replacement.
 - Ask before choosing an unrelated alternative.
 - Use actual IDs returned by tools.
 - For search query, use a specific dish or restaurant name.
@@ -561,10 +597,12 @@ Rules:
         });
 
         let changed = false;
+
         let latestCart = currentCart;
+
         let reply = "";
-        let removedForSwap = false;
-        let addedForSwap = false;
+
+        let completedSwap = false;
 
         const isSwap =
             /\bswap\b|\breplace\b/i.test(text);
@@ -664,6 +702,22 @@ Rules:
                         }
                     }
 
+                    // Prevent destructive multi-step swaps.
+
+                    if (
+                        isSwap &&
+                        name === "add_to_cart"
+                    ) {
+                        if (args.action !== "replace") {
+                            throw new Error(
+                                "Swaps must use the atomic replace action"
+                            );
+                        }
+
+                        args.expected_version =
+                            latestCart.version;
+                    }
+
                     if (
                         name === "cancel_order" &&
                         !/\bcancel\b/i.test(text)
@@ -683,10 +737,8 @@ Rules:
 
                         latestCart = result;
 
-                        if (args.action === "remove") {
-                            removedForSwap = true;
-                        } else if (args.action !== "clear") {
-                            addedForSwap = true;
+                        if (args.action === "replace") {
+                            completedSwap = true;
                         }
                     }
 
@@ -714,10 +766,7 @@ Rules:
             if (
                 changed &&
                 latestCart.items.length > 0 &&
-                (
-                    !isSwap ||
-                    (removedForSwap && addedForSwap)
-                )
+                (!isSwap || completedSwap)
             ) {
                 break;
             }

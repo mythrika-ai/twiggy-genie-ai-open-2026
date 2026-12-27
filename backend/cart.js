@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { supabase } from "./db.js";
+
 import {
     dishAllowed,
     deliveryETA,
@@ -9,17 +10,33 @@ import {
 
 export const cartInputSchema = z.object({
     dish_id: z.string().optional(),
+
+    replacement_dish_id: z.string().optional(),
+
+    expected_version: z.number().int().min(0).optional(),
+
     quantity: z.number().int().min(0).max(99).default(1),
+
     action: z.enum([
-        "add", "set", "remove", "clear"
+        "add",
+        "set",
+        "remove",
+        "clear",
+        "replace"
     ]).default("add"),
+
     max_total: z.number().positive().optional(),
+
     diet: z.enum([
         "veg", "jain", "eggetarian", "nonveg"
     ]).optional(),
+
     exclude_allergens: z.array(z.string()).default([]),
+
     max_eta: z.number().positive().optional(),
+
     spice_min: z.number().min(0).max(5).optional(),
+
     spice_max: z.number().min(0).max(5).optional()
 });
 
@@ -82,7 +99,9 @@ export async function cartSnapshot(profile, items) {
     const result = [];
 
     for (const item of items) {
-        const dish = data.find(d => d.id === item.dish_id);
+        const dish = data.find(
+            d => d.id === item.dish_id
+        );
 
         if (!dish) {
             throw new Error("Dish not found");
@@ -95,7 +114,9 @@ export async function cartSnapshot(profile, items) {
         }
 
         if (restaurant.city !== profile.city) {
-            throw new Error("Restaurant is outside your city");
+            throw new Error(
+                "Restaurant is outside your city"
+            );
         }
 
         if (!dishAllowed(dish, profile)) {
@@ -154,17 +175,75 @@ export async function viewCart(profile) {
     };
 }
 
-// ADD, UPDATE OR REMOVE ITEMS
+// ADD, UPDATE, REMOVE OR REPLACE ITEMS
 
 export async function addToCart(profile, input) {
     const args = cartInputSchema.parse(input);
 
     const cart = await readCart(profile);
 
-    let items = cart.items.map(item => ({ ...item }));
+    if (
+        args.expected_version != null &&
+        args.expected_version !== cart.version
+    ) {
+        throw new Error(
+            "Cart changed. Please retry."
+        );
+    }
+
+    let items = cart.items.map(
+        item => ({ ...item })
+    );
 
     if (args.action === "clear") {
         items = [];
+
+    } else if (args.action === "replace") {
+
+        // Atomic replacement preserves the old quantity.
+
+        if (!args.dish_id || !args.replacement_dish_id) {
+            throw new Error(
+                "Original and replacement dish IDs are required"
+            );
+        }
+
+        if (args.dish_id === args.replacement_dish_id) {
+            throw new Error(
+                "Choose a different replacement dish"
+            );
+        }
+
+        const original = items.find(
+            item => item.dish_id === args.dish_id
+        );
+
+        if (!original) {
+            throw new Error(
+                "Original dish is not in your cart"
+            );
+        }
+
+        const replacementQuantity = original.quantity;
+
+        items = items.filter(
+            item => item.dish_id !== args.dish_id
+        );
+
+        const replacement = items.find(
+            item =>
+                item.dish_id === args.replacement_dish_id
+        );
+
+        if (replacement) {
+            replacement.quantity += replacementQuantity;
+        } else {
+            items.push({
+                dish_id: args.replacement_dish_id,
+                quantity: replacementQuantity
+            });
+        }
+
     } else {
         if (!args.dish_id) {
             throw new Error("Dish ID is required");
@@ -176,20 +255,26 @@ export async function addToCart(profile, input) {
 
         if (
             args.action === "remove" ||
-            (args.action === "set" && args.quantity === 0)
+            (
+                args.action === "set" &&
+                args.quantity === 0
+            )
         ) {
             items = items.filter(
                 item => item.dish_id !== args.dish_id
             );
 
         } else if (existing) {
-            existing.quantity = args.action === "set"
-                ? args.quantity
-                : existing.quantity + args.quantity;
+            existing.quantity =
+                args.action === "set"
+                    ? args.quantity
+                    : existing.quantity + args.quantity;
 
         } else {
             if (args.quantity === 0) {
-                throw new Error("Quantity must be positive");
+                throw new Error(
+                    "Quantity must be positive"
+                );
             }
 
             items.push({
@@ -200,38 +285,63 @@ export async function addToCart(profile, input) {
     }
 
     if (items.some(
-        item => item.quantity > 99 || item.quantity < 1
+        item => item.quantity > 99 ||
+            item.quantity < 1
     )) {
         throw new Error("Invalid item quantity");
     }
 
-    const snapshot = await cartSnapshot(profile, items);
+    // All validation happens before saving the cart.
+
+    const snapshot = await cartSnapshot(
+        profile,
+        items
+    );
 
     for (const item of snapshot.items) {
-        if (args.max_eta != null &&
-            item.eta_minutes > args.max_eta) {
-            throw new Error("Delivery ETA exceeds requested limit");
+        if (
+            args.max_eta != null &&
+            item.eta_minutes > args.max_eta
+        ) {
+            throw new Error(
+                "Delivery ETA exceeds requested limit"
+            );
         }
 
-        if (args.spice_min != null &&
-            item.spice_level < args.spice_min) {
-            throw new Error("Dish is less spicy than requested");
+        if (
+            args.spice_min != null &&
+            item.spice_level < args.spice_min
+        ) {
+            throw new Error(
+                "Dish is less spicy than requested"
+            );
         }
 
-        if (args.spice_max != null &&
-            item.spice_level > args.spice_max) {
-            throw new Error("Dish is spicier than requested");
+        if (
+            args.spice_max != null &&
+            item.spice_level > args.spice_max
+        ) {
+            throw new Error(
+                "Dish is spicier than requested"
+            );
         }
 
-        if (args.diet &&
-            !dietAllowed(item, args.diet)) {
-            throw new Error("Requested diet violation");
+        if (
+            args.diet &&
+            !dietAllowed(item, args.diet)
+        ) {
+            throw new Error(
+                "Requested diet violation"
+            );
         }
 
         if (!allergenAllowed(
-            item, args.exclude_allergens
+            item,
+            args.exclude_allergens
         )) {
-            throw new Error("Requested allergen violation");
+            throw new Error(
+                "Requested allergen violation"
+            );
         }
     }
 
@@ -243,6 +353,8 @@ export async function addToCart(profile, input) {
             "Cart would exceed your requested budget"
         );
     }
+
+    // Version-checked single database update.
 
     const { data, error } = await supabase
         .from("carts")
@@ -259,7 +371,9 @@ export async function addToCart(profile, input) {
     if (error) throw error;
 
     if (!data) {
-        throw new Error("Cart changed. Please retry.");
+        throw new Error(
+            "Cart changed. Please retry."
+        );
     }
 
     return {
