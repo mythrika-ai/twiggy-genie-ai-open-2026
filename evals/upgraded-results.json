@@ -1,11 +1,11 @@
 {
   "summary": {
-    "attempted": 22,
-    "successful": 14,
-    "task_success_rate": 63.64,
+    "attempted": 25,
+    "successful": 17,
+    "task_success_rate": 68,
     "constraint_violations": 0,
-    "average_tool_calls": 2.6363636363636362,
-    "average_latency_ms": 6565.090909090909,
+    "average_tool_calls": 2.68,
+    "average_latency_ms": 6540.64,
     "input_tokens": 1204,
     "output_tokens": 178,
     "estimated_model_cost_usd": 0.00026876,
@@ -496,6 +496,75 @@
       "output_tokens": 0,
       "error": "429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01masjwrcdepcrs3c0p8y7h7vy` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"requests\",\"code\":\"rate_limit_exceeded\"}}",
       "latency_ms": 4752
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "Your order preview:\n\n1 × Jeera Rice — ₹341\n\nTotal: ₹341\n\nReply YES to confirm your order.",
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D2205",
+            "name": "Jeera Rice",
+            "restaurant_id": "R089",
+            "restaurant_name": "Spice Express 89",
+            "quantity": 1,
+            "price": 341,
+            "subtotal": 341,
+            "allergens": [],
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "eta_minutes": 30
+          }
+        ],
+        "total": 341,
+        "budget": 500,
+        "budget_exceeded": false,
+        "requires_extra_confirmation": false,
+        "version": 1
+      },
+      "confirmed": true,
+      "latency_ms": 10699
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "I couldn't find a matching safe option within your requirements. Would you like me to suggest a different cuisine while keeping all your dietary and allergy restrictions?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 4443
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": "What food or cuisine would you like?",
+      "cart": {
+        "items": [],
+        "total": 0,
+        "budget_exceeded": false,
+        "version": 0
+      },
+      "latency_ms": 3942
     }
   ]
 }
